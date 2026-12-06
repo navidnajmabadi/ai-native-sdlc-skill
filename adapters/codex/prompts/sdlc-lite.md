@@ -1,5 +1,5 @@
 ---
-description: Lite mode (adapted): small low-risk change, skip intent and spec, keep a short plan, then build, test, review
+description: "Lite mode (adapted): small low-risk change, skip intent and spec, keep a short plan, then build, test, review"
 argument-hint: [the small change or bug]
 ---
 Lite mode for a small, low-risk, well-covered change: $ARGUMENTS

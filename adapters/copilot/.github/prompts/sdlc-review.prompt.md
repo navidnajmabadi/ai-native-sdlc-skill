@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Stage 5 Deploy: review a PR or diff against REVIEW.md, spec.md and plan.md
+description: "Stage 5 Deploy: review a PR or diff against REVIEW.md, spec.md and plan.md"
 ---
 Stage 5, review. Target: ${input:args:PR number, branch, or empty for current diff} (default: the current branch diff against main).
 

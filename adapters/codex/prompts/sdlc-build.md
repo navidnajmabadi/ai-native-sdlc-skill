@@ -1,5 +1,5 @@
 ---
-description: Stage 3 Build: implement the accepted plan.md and keep plan.md in sync
+description: "Stage 3 Build: implement the accepted plan.md and keep plan.md in sync"
 argument-hint: [path to plan.md or change folder]
 ---
 Stage 3, Build, step two: implement. Input: $ARGUMENTS (default: newest change folder with an accepted plan.md).

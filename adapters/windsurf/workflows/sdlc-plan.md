@@ -1,5 +1,5 @@
 ---
-description: Stage 3 Build: plan mode, interrogate the plan, commit plan.md
+description: "Stage 3 Build: plan mode, interrogate the plan, commit plan.md"
 ---
 Stage 3, Build, step one: the plan. Input: (the text after the command) (default: newest change folder).
 

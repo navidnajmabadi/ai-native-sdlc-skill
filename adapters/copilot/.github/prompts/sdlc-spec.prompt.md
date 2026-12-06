@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Stage 2 Design: turn an accepted intent.md into spec.md with flagged concerns
+description: "Stage 2 Design: turn an accepted intent.md into spec.md with flagged concerns"
 ---
 Stage 2, Design. Input: ${input:args:path to intent.md or change folder} (default: the newest intent/<change>/intent.md with Status: accepted).
 

@@ -1,6 +1,6 @@
 ---
 name: sdlc-spec
-description: Stage 2 Design: turn an accepted intent.md into spec.md with flagged concerns
+description: "Stage 2 Design: turn an accepted intent.md into spec.md with flagged concerns"
 argument-hint: [path to intent.md or change folder]
 ---
 Stage 2, Design. Input: {{ARGS}} (default: the newest intent/<change>/intent.md with Status: accepted).

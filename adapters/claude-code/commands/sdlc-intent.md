@@ -1,5 +1,5 @@
 ---
-description: Stage 1 Plan: interview the originator and write intent.md
+description: "Stage 1 Plan: interview the originator and write intent.md"
 argument-hint: [idea or problem in your own words]
 ---
 Stage 1, Plan. Capture intent as `intent/<date>-<slug>/intent.md`. Idea or problem: $ARGUMENTS

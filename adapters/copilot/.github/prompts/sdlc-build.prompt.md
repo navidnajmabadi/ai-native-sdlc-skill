@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Stage 3 Build: implement the accepted plan.md and keep plan.md in sync
+description: "Stage 3 Build: implement the accepted plan.md and keep plan.md in sync"
 ---
 Stage 3, Build, step two: implement. Input: ${input:args:path to plan.md or change folder} (default: newest change folder with an accepted plan.md).
 

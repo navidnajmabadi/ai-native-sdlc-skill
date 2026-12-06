@@ -1,5 +1,5 @@
 ---
-description: Stage 5 Deploy: prepare a release up to the production gate, never past it
+description: "Stage 5 Deploy: prepare a release up to the production gate, never past it"
 argument-hint: [environment, default staging]
 ---
 Stage 5, deploy. Environment: $ARGUMENTS (default: staging).

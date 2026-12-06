@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Stage 5 Deploy: prepare a release up to the production gate, never past it
+description: "Stage 5 Deploy: prepare a release up to the production gate, never past it"
 ---
 Stage 5, deploy. Environment: ${input:args:environment, default staging} (default: staging).
 

@@ -2,7 +2,7 @@
 """Generate every tool adapter from the single source in prompts/ (+ _core.md).
 Run from repo root:  python3 scripts/build.py
 Edit prompts/*.md or prompts/_core.md, never the generated files under adapters/."""
-import pathlib, re, shutil
+import json, pathlib, re, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "prompts"
@@ -14,10 +14,18 @@ def parse(p):
     t = p.read_text()
     m = re.match(r"---\n(.*?)\n---\n(.*)", t, re.S)
     meta = dict(l.split(": ", 1) for l in m.group(1).splitlines())
-    return meta["name"], meta["description"], meta["argument-hint"], m.group(2).strip() + "\n"
+    desc = meta["description"].strip()
+    if desc.startswith('"'):
+        desc = json.loads(desc)  # quoted in the source so it is valid YAML
+    return meta["name"], desc, meta["argument-hint"], m.group(2).strip() + "\n"
+
+def yq(s):
+    """Double-quoted YAML scalar: descriptions contain ': ' (e.g. "Stage 3 Build: ..."),
+    which is invalid in a plain YAML value."""
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 prompts = [parse(p) for p in sorted(SRC.glob("sdlc-*.md"))]
-order = ["start", "lite", "intent", "spec", "plan", "build", "test", "review", "deploy", "incident"]
+order = ["start", "lite", "auto", "intent", "spec", "plan", "build", "test", "review", "deploy", "incident"]
 prompts.sort(key=lambda x: order.index(x[0].removeprefix("sdlc-")))
 
 if OUT.exists():
@@ -34,7 +42,7 @@ def w(path, text):
 
 for name, desc, hint, body in prompts:
     short = name.removeprefix("sdlc-")
-    fm = f"---\ndescription: {desc}\nargument-hint: {hint}\n---\n"
+    fm = f"---\ndescription: {yq(desc)}\nargument-hint: {hint}\n---\n"
     # Claude Code slash commands: .claude/commands/
     w(f"claude-code/commands/{name}.md", fm + body.replace("{{ARGS}}", "$ARGUMENTS"))
     # Codex custom prompts (deprecated by OpenAI, still works): ~/.codex/prompts/
@@ -43,9 +51,9 @@ for name, desc, hint, body in prompts:
     w(f"cursor/commands/{name}.md", body.replace("{{ARGS}}", "(the text I typed after the command)"))
     # Copilot prompt files: .github/prompts/
     w(f"copilot/.github/prompts/{name}.prompt.md",
-      f"---\nmode: agent\ndescription: {desc}\n---\n" + body.replace("{{ARGS}}", "${input:args:" + hint.strip("[]") + "}"))
+      f"---\nmode: agent\ndescription: {yq(desc)}\n---\n" + body.replace("{{ARGS}}", "${input:args:" + hint.strip("[]") + "}"))
     # Windsurf workflows: .windsurf/workflows/
-    w(f"windsurf/workflows/{name}.md", f"---\ndescription: {desc}\n---\n" + body.replace("{{ARGS}}", "(the text after the command)"))
+    w(f"windsurf/workflows/{name}.md", f"---\ndescription: {yq(desc)}\n---\n" + body.replace("{{ARGS}}", "(the text after the command)"))
     # Gemini CLI custom commands: .gemini/commands/sdlc/<short>.toml -> /sdlc:<short>
     w(f"gemini/commands/sdlc/{short}.toml",
       f'description = "{desc}"\nprompt = \'\'\'\n' + body.replace("{{ARGS}}", "{{args}}") + "'''\n")

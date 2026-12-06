@@ -1,5 +1,5 @@
 ---
-description: Bootstrap a repo for the AI-native SDLC (memory file, REVIEW.md, intent/ folder, feedback loop)
+description: "Bootstrap a repo for the AI-native SDLC (memory file, REVIEW.md, intent/ folder, feedback loop)"
 argument-hint: [project goal]
 ---
 Bootstrap this repository for the AI-native SDLC. Project goal, if given: $ARGUMENTS

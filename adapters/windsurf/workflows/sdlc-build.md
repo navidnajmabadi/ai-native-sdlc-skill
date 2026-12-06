@@ -1,5 +1,5 @@
 ---
-description: Stage 3 Build: implement the accepted plan.md and keep plan.md in sync
+description: "Stage 3 Build: implement the accepted plan.md and keep plan.md in sync"
 ---
 Stage 3, Build, step two: implement. Input: (the text after the command) (default: newest change folder with an accepted plan.md).
 

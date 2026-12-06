@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: Stage 3 Build: plan mode, interrogate the plan, commit plan.md
+description: "Stage 3 Build: plan mode, interrogate the plan, commit plan.md"
 ---
 Stage 3, Build, step one: the plan. Input: ${input:args:path to spec.md or change folder} (default: newest change folder).
 

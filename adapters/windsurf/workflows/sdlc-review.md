@@ -1,5 +1,5 @@
 ---
-description: Stage 5 Deploy: review a PR or diff against REVIEW.md, spec.md and plan.md
+description: "Stage 5 Deploy: review a PR or diff against REVIEW.md, spec.md and plan.md"
 ---
 Stage 5, review. Target: (the text after the command) (default: the current branch diff against main).
 

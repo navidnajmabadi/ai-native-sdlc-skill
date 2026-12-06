@@ -1,5 +1,5 @@
 ---
-description: Stage 4 Test: run the feedback loop until green; failing-test-first for bugs
+description: "Stage 4 Test: run the feedback loop until green; failing-test-first for bugs"
 argument-hint: [task, bug description, or leave empty]
 ---
 Stage 4, Test. Task: $ARGUMENTS

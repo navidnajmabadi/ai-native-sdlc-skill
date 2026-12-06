@@ -1,6 +1,6 @@
 ---
 name: sdlc-review
-description: Stage 5 Deploy: review a PR or diff against REVIEW.md, spec.md and plan.md
+description: "Stage 5 Deploy: review a PR or diff against REVIEW.md, spec.md and plan.md"
 argument-hint: [PR number, branch, or empty for current diff]
 ---
 Stage 5, review. Target: {{ARGS}} (default: the current branch diff against main).

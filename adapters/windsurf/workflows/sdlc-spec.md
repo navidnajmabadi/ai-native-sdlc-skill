@@ -1,5 +1,5 @@
 ---
-description: Stage 2 Design: turn an accepted intent.md into spec.md with flagged concerns
+description: "Stage 2 Design: turn an accepted intent.md into spec.md with flagged concerns"
 ---
 Stage 2, Design. Input: (the text after the command) (default: the newest intent/<change>/intent.md with Status: accepted).
 

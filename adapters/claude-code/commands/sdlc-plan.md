@@ -1,5 +1,5 @@
 ---
-description: Stage 3 Build: plan mode, interrogate the plan, commit plan.md
+description: "Stage 3 Build: plan mode, interrogate the plan, commit plan.md"
 argument-hint: [path to spec.md or change folder]
 ---
 Stage 3, Build, step one: the plan. Input: $ARGUMENTS (default: newest change folder).

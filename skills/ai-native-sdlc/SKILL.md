@@ -15,6 +15,8 @@ If the user names a stage (`intent`, `spec`, `plan`, `build`, `test`, `review`, 
 
 **Lite mode** (adapted; for small, low-risk, well-covered changes such as a bug fix, copy change or dependency-free refactor): skip `intent` and `spec`, keep a short `plan.md` (or the PR description: files, proof), then build, test, review. Escalate to the full chain if the change touches auth, data, migrations, public APIs, or more than a few files. Playbook basis: plan mode needs the intent artifact only "if one exists"; auto mode suits "a small blast radius, and code the tests already cover".
 
+**Auto mode** (adapted; `sdlc-auto`): when the human chooses it, run the chain in one go on a branch. Invoking it counts as accepting each artifact; assumptions are written into intent.md with their evidence from the code, and the run stops once only if one is high-impact (data model, money, auth, public API, new dependency or project-wide config, product decision without evidence). It adds a baseline run of the checks, a sibling-pattern check in the plan, mechanical git self-checks and a fresh-context review. Merge and every deploy stay human gates. Basis: the playbook's end state, where each accepted artifact fires the next stage.
+
 **Fresh context per stage** (adapted): the artifact is the handoff, so start `spec`, `plan` and `review` in a new session that reads only the previous artifact, `CLAUDE.md`/`AGENTS.md` and `CODEMAP.md`. Plan, build and test may share one session. The playbook does not discuss token cost; it supports the handoff ("an engineer who has never seen the conversation could implement the change from the plan alone", verifier in a fresh context).
 
 ## Where things live

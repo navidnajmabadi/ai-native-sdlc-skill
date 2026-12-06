@@ -1,6 +1,6 @@
 ---
 name: sdlc-incident
-description: Stage 6 Maintain: diagnose a breach, write the incident record, convert it to intent.md
+description: "Stage 6 Maintain: diagnose a breach, write the incident record, convert it to intent.md"
 argument-hint: [metric, alert, ticket, or log link]
 ---
 Stage 6, Maintain. Trigger: {{ARGS}}
